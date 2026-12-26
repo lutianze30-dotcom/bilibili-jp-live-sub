@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 260px;
+      margin: 0;
+      padding: 14px;
+      font-family: "Microsoft YaHei", sans-serif;
+      background: #18181c;
+      color: #f4f4f5;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #fb7299;
+    }
+    .status {
+      font-size: 12px;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    button {
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    #btn-toggle {
+      background: #fb7299;
+      color: #fff;
+    }
+    #btn-toggle.active {
+      background: #ef4444;
+    }
+    #btn-import-sub {
+      background: #2563eb;
+      color: #fff;
+    }
+    #btn-show {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-weight: 400;
+    }
+    #btn-server {
+      background: rgba(255,255,255,0.08);
+      color: #d4d4d8;
+      font-weight: 500;
+      font-size: 12px;
+    }
+    #btn-server.running {
+      background: rgba(52, 211, 153, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .tip {
+      font-size: 11px;
+      color: #a1a1aa;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h3>B站日文实时字幕</h3>
+  <div class="status" id="status-box">状态：检测中...</div>
+  <button id="btn-toggle">开始捕获当前标签页</button>
+  <button id="btn-import-sub">导入本地日文字幕 (.srt / .ass)</button>
+  <input type="file" id="file-sub-input" accept=".srt,.ass,.ssa,.vtt" style="display:none">
+  <button id="btn-show">显示字幕悬浮窗</button>
+  <button id="btn-server">后台服务：检测中...</button>
+  <div class="tip">
+    点「开始捕获」或「追踪: 开」时会自动静默拉起本地识别服务，无需再手动打开桌面黑框。
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
