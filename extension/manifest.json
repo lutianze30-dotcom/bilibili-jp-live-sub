@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "B站日文实时字幕 (JP Live Sub)",
+  "version": "1.0.0",
+  "description": "捕获 B 站网页标签页音频，通过本地 faster-whisper 实时转写为悬浮日文字幕。",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "activeTab",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "B站日文实时字幕"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.bilibili.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
