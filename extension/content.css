@@ -1,0 +1,182 @@
+#jp-sub-overlay {
+  --jp-font-size: 28px;
+  --jp-trans-size: 19px;
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(920px, 92vw);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: "BIZ UDPGothic", "Yu Gothic", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+  z-index: 2147483647;
+  user-select: none;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#jp-sub-overlay:hover {
+  background: rgba(0, 0, 0, 0.42);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+#jp-sub-overlay.visible {
+  display: flex;
+}
+
+#jp-sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px;
+  background: transparent;
+  cursor: move;
+  font-size: 12px;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+
+#jp-sub-overlay:hover #jp-sub-header {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#jp-sub-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#jp-sub-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #888;
+  flex-shrink: 0;
+}
+
+#jp-sub-dot.active {
+  background: #34d399;
+  box-shadow: 0 0 6px #34d399;
+}
+
+#jp-sub-dot.error {
+  background: #f87171;
+}
+
+#jp-sub-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.jp-sub-btn {
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.jp-sub-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.jp-sub-btn.primary {
+  background: rgba(251, 114, 153, 0.85);
+  border-color: transparent;
+}
+
+.jp-sub-btn.primary:hover {
+  background: rgba(251, 114, 153, 1);
+}
+
+.jp-sub-btn.on {
+  background: rgba(52, 211, 153, 0.85);
+  border-color: transparent;
+  color: #09090b;
+  font-weight: 600;
+}
+
+#jp-sub-body {
+  padding: 6px 18px 10px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+  cursor: move;
+}
+
+.jp-sub-line {
+  font-size: var(--jp-font-size);
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 rgba(0, 0, 0, 0.95),
+     2px -2px 0 rgba(0, 0, 0, 0.95),
+    -2px  2px 0 rgba(0, 0, 0, 0.95),
+     2px  2px 0 rgba(0, 0, 0, 0.95),
+     0    2px 6px rgba(0, 0, 0, 0.98);
+  user-select: text;
+  cursor: text;
+}
+
+.jp-sub-line.interim {
+  color: #fef08a;
+}
+
+.jp-sub-trans {
+  font-size: var(--jp-trans-size);
+  line-height: 1.45;
+  font-weight: 600;
+  color: #e4e4e7;
+  text-shadow:
+    -1.5px -1.5px 0 rgba(0, 0, 0, 0.95),
+     1.5px -1.5px 0 rgba(0, 0, 0, 0.95),
+    -1.5px  1.5px 0 rgba(0, 0, 0, 0.95),
+     1.5px  1.5px 0 rgba(0, 0, 0, 0.95),
+     0      2px   5px rgba(0, 0, 0, 0.98);
+  user-select: text;
+  cursor: text;
+}
+
+.jp-sub-placeholder {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+#jp-sub-resize-handle {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  opacity: 0;
+  transition: opacity 0.18s;
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0.65) 62%, transparent 62%, transparent 74%, rgba(255, 255, 255, 0.65) 74%, rgba(255, 255, 255, 0.65) 86%, transparent 86%);
+  border-radius: 0 0 6px 0;
+}
+
+#jp-sub-overlay:hover #jp-sub-resize-handle {
+  opacity: 1;
+}
