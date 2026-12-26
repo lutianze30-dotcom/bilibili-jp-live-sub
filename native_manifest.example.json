@@ -1,0 +1,9 @@
+{
+  "name": "com.jpsub.whisper",
+  "description": "Auto-launch local faster-whisper server for Bilibili JP Live Sub extension",
+  "path": "C:\\path\\to\\bilibili-jp-live-sub\\native_host.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://YOUR_EXTENSION_ID_HERE/"
+  ]
+}
