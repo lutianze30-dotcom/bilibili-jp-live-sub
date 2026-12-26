@@ -1,0 +1,9 @@
+*.srt
+*.log
+*.tmp
+*.pid
+__pycache__/
+*.pyc
+native_manifest.json
+.DS_Store
+Thumbs.db
